@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "Q36151207",
+ "email": "kevin.chang.1015@gmail.com",
+ "head": "be80c49ca07c9d9e7b77e78b2ba29a456cb2aca1",
+ "base": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "cdcc7f47ae531727628b51c9fd221045f508965e0775e3c28085083337d733e0",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 153,
+   "exercise": "1.9",
+   "quote": "        !d.legal -> HaltCause.Illegal,",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Input: the word 0x00000000, which is not an instruction. d.legal is\nfalse, so stage_cause(1) becomes Illegal and the core halts there.\nIf the line is wrong, stage_cause(1) stays Running and the core runs\non past the bad word, so HaltSpec fails: it expects a halt with cause\nIllegal, but the core never halts there."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+   "line": 38,
+   "exercise": "1.8",
+   "quote": "  val value = MuxLookup(io.rd_source, io.alu_result)(Seq(RdSource.Load -> io.load_value, RdSource.Link -> io.pc_plus4))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It picks the value written to rd, by rd_source: load data for lw, pc+4\nfor jal and jalr, and the ALU result for the rest. In this single-cycle\ncore each instruction takes one cycle, so the value matters only in\nthat cycle, when io.commit is true; at the end of it the register file\nstores the value. io.reg_wdata reads it."
+  }
+ ],
+ "answered_at": "2026-12-01T19:43:35+0800"
+}
