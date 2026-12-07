@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "Q36151207",
+ "email": "kevin.chang.1015@gmail.com",
+ "head": "5fb69957e343234035605b52526ae441b957bcd0",
+ "base": "1e9a21764e9978f8d5b9310934b45aa5b313a753",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "71992bee612283295243f38234fb8c1d7bd430af2b7b21c3bf806fcb1490c320",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 80,
+   "exercise": "4.2",
+   "quote": "    case Variant.Stall       => io.id.valid && (reads(io.ex) || reads(io.mem))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "in stall variant, this line is io.stall. when instruction in ID need read a register, but instruction in EX or MEM will write this register, stall become 1. because the data is not ready, ID cannot send this instruction to EX. so EX get a\nbubble.stall is calculate and use in same cycle. it directly go to id_issue in CPU.scala. when stall is 1 id_issue \nbecome 0. so the instruction still stay in ID and wait until the data is ready"
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 529,
+   "exercise": "4.3",
+   "quote": "  fetch.io.redirect.bits  := Mux(",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "the mux check trap first, then mret, EX branch and ID. older instruction have higher priority, because when older instruction change the pc, all younger instructions will be flushed. so the redirect from younger instruction is not correct\nif the order is wrong, like ex_redirect before trap, when MEM have a trap and EX have a taken branch in same cycle, cpu will fetch from branch target. so the trap is ignored and cpu go to wrong address"
+  }
+ ],
+ "answered_at": "2026-12-07T21:08:45+0800"
+}
