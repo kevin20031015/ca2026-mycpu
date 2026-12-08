@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "Q36151207",
+ "email": "kevin.chang.1015@gmail.com",
+ "head": "bdddf6f14b6c19740baa1afd2aa9cfed8c1e2f1c",
+ "base": "5fb69957e343234035605b52526ae441b957bcd0",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "23893975ce632051ae89d568c8e1b5495da72b854c98b2bda209da3aff9835a2",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 211,
+   "exercise": "5.7",
+   "quote": "  val fb_y = v >> 2",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "one framebuffer pixel is 4 x 4 screen pixels, so framebuffer row is v / 4, same as v >> 2.\nif use v >> 1, one row only have 2 lines, so the picture height become half.\nv / 4.U also get same result, but shift just remove the low 2 bits. it only need wires, no need divider."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 87,
+   "exercise": "5.3",
+   "quote": "  io.master.ar.ready := ar_open && (ar_none || Mux1H(ar_hit, io.slaves.map(_.ar.ready)))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "this line decide if crossbar can take master read address in this cycle. ar_open need to be 1. if address not hit any region (ar_none), crossbar take it directly. otherwise Mux1H get ar.ready from the slave that address hit.\nit only matter when io.master.ar.valid is 1. both ready and valid need to be 1, then crossbar take the address.\nio.master.ar.fire use this value. when fire happen, r_active, r_sel and r_none get updated. these decide if slave or crossbar itself give response on R channel"
+  }
+ ],
+ "answered_at": "2026-12-08T22:11:54+0800"
+}
