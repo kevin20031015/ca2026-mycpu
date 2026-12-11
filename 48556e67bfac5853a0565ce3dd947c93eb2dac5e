@@ -1,0 +1,32 @@
+{
+ "schema": 2,
+ "student": "Q36151207",
+ "email": "kevin.chang.1015@gmail.com",
+ "head": "48556e67bfac5853a0565ce3dd947c93eb2dac5e",
+ "base": "ca431e1f49f3e95158bbfa9d943a4f308d2ed353",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S"
+ ],
+ "change_sha256": "1ce7343ba45896e69327dc89ffae42a855dee19c707bea349895f2b6eef71e4d",
+ "questions": [
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 99,
+   "exercise": null,
+   "quote": "    bltu    a0, t2, i_mid",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "this line compare x (a0) and trial (t2) to decide if this bit go into root. if x is smaller than trial\nit jump to i_mid and skip add and sub.if remove this line, one call need less cycles on pipeline because one less\ninstruction and no flush from this branch"
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 111,
+   "exercise": null,
+   "quote": "    bne     t1, x0, i_go",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "it read t1 and x0 and dose not write any register.if t1 is not 0, it jump back to i_go.if t1 is 0, it go to i_done.\nthe rule is s0 to s11 and sp need to be same after function return.t registers are caller-saved so can change them freely"
+  }
+ ],
+ "answered_at": "2026-12-11T16:27:52+0800"
+}
