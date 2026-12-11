@@ -88,20 +88,27 @@ skip:
 quiz_isqrt:                     # a0 = floor(sqrt(x)), a1 = x - a0 * a0
     addi    t0, x0, 0       # res
     lui     t1, 0x40000     # bit = 4^15
+    bgeu    a0, t1, i_go
 i_fit:
-    bgeu    a0, t1, i_go    # skip the powers of 4 above x
     srli    t1, t1, 2
-    jal     x0, i_fit
+    bltu    a0, t1, i_fit
 i_go:
-    beq     t1, x0, i_done
-    add     t2, t0, t1      # trial = res + bit
-    srli    t0, t0, 1       # every pass halves the scale of res
-    bltu    a0, t2, i_next  # x < trial (unsigned): bit not in root
-    sub     a0, a0, t2
+    add     t2, t0, t1
+    srli    t0, t0, 1
+    srli    t3, t1, 2
+    bltu    a0, t2, i_mid
     add     t0, t0, t1
-i_next:
-    srli    t1, t1, 2
-    jal     x0, i_go
+    sub     a0, a0, t2
+i_mid:
+    beq     t3, x0, i_done
+    add     t2, t0, t3
+    srli    t0, t0, 1
+    srli    t1, t3, 2
+    bltu    a0, t2, i_end
+    add     t0, t0, t3
+    sub     a0, a0, t2
+i_end:
+    bne     t1, x0, i_go
 i_done:
     addi    a1, a0, 0
     addi    a0, t0, 0
