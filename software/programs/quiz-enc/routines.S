@@ -15,13 +15,12 @@
 quiz_mk_i:                      # a0 = opcode, a1 = funct3, a2 = rd, a3 = rs1, a4 = imm (12 bits)
     slli    t0, a4, 20          # imm[11:0] -> 31..20
     slli    t1, a3, 15
+    slli    t2, a1, 12
+    slli    t3, a2, 7
     or      t0, t0, t1
-    slli    t1, a1, 12
-    or      t0, t0, t1
-    slli    t1, a2, 7
-    or      t0, t0, t1
-    or      t0, t0, a0
-    addi    a0, t0, 0
+    or      t2, t2, a0
+    or      t0, t0, t3
+    or      a0, t0, t2
     ret
     .size quiz_mk_i, .-quiz_mk_i
 
@@ -94,8 +93,7 @@ quiz_mk_j:                      # a0 = rd, a1 = off (even, -1048576 to 1048574)
 quiz_mk_u:                      # a0 = opcode (lui 0x37, auipc 0x17), a1 = rd, a2 = imm20
     slli    t0, a2, 12
     slli    t1, a1, 7
-    or      t0, t0, t1
     or      t0, t0, a0
-    addi    a0, t0, 0
+    or      a0, t0, t1
     ret
     .size quiz_mk_u, .-quiz_mk_u
